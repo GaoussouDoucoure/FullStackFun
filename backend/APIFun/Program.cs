@@ -14,6 +14,8 @@ builder.Services.AddDbContext<FoodContext>(options =>
     options.UseSqlite(builder.Configuration["ConnectionStrings:FoodConnection"])
 );
 
+builder.Services.AddScoped<IFoodRepository, EFFoodRepository>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
