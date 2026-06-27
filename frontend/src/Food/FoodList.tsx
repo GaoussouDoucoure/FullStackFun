@@ -1,10 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MarriottFood } from "../types/MarriottFood";
 
 function FoodList() {
 
   const [foodData, setFoodData] = useState<MarriottFood[]>([]); 
-  //setting the state to an array of MarriottFood objects, and initially they gonna be blank
+  //Above we're setting the state to an array of MarriottFood objects, and initially they gonna be blank
+
+
+  useEffect(() => {
+    const fetchFoodData = async () => {
+        const rsp = await fetch('http://localhost:5003/api/marriottfood');
+        const f = await rsp.json();
+        setFoodData(f);
+    };
+
+    fetchFoodData();
+  }, []);
 
   return (
     <>
